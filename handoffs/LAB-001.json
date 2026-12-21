@@ -1,0 +1,195 @@
+{
+  "tool": "ClosureLens",
+  "case_id": "LAB-001",
+  "version": 1,
+  "release": "1.0.0",
+  "previous": {
+    "mode": "Ready for human review",
+    "blockers": [],
+    "coverage": {
+      "authentication": [],
+      "mfa": []
+    },
+    "claims": [
+      {
+        "id": "C0",
+        "source": "authentication",
+        "action": "success",
+        "expected": 0,
+        "observed": 0,
+        "events": [],
+        "invalid": [],
+        "evidence": [
+          "E0"
+        ],
+        "result": "SUPPORTED",
+        "citations_ok": true,
+        "uncited": []
+      },
+      {
+        "id": "C1",
+        "source": "mfa",
+        "action": "denied",
+        "expected": 0,
+        "observed": 0,
+        "events": [],
+        "invalid": [],
+        "evidence": [
+          "E1"
+        ],
+        "result": "SUPPORTED",
+        "citations_ok": true,
+        "uncited": []
+      }
+    ],
+    "gates": {
+      "REQUIRED": true,
+      "COVERAGE": true,
+      "CLAIMS": true,
+      "CITATIONS": true,
+      "OBSERVED": true,
+      "UNRESOLVED": true,
+      "DRAFT": true
+    },
+    "quality": 100.0,
+    "sources": [
+      {
+        "source": "authentication",
+        "coverage_pct": 100,
+        "evidence": [
+          "E0"
+        ],
+        "profiles": [
+          "generic"
+        ],
+        "gaps": [],
+        "complete": true,
+        "confirmed": []
+      },
+      {
+        "source": "mfa",
+        "coverage_pct": 100,
+        "evidence": [
+          "E1"
+        ],
+        "profiles": [
+          "generic"
+        ],
+        "gaps": [],
+        "complete": true,
+        "confirmed": []
+      }
+    ],
+    "missing_checks": [],
+    "statements": []
+  },
+  "changes": [
+    "C0 \u00b7 SUPPORTED \u2192 CONTRADICTED"
+  ],
+  "handoff": [],
+  "review": {
+    "fingerprint": "e63dec4caf5f3475d6320ab09ff033b35a61757fbd65a8eff9e88bb81db9b80c",
+    "head": "0000000000000000000000000000000000000000000000000000000000000000",
+    "state": "pending",
+    "decisions": 0
+  },
+  "received_later": [
+    "E2"
+  ],
+  "detection_context": [],
+  "mode": "Review required",
+  "blockers": [
+    "C0 \u00b7 CONTRADICTED",
+    "Review observed authentication / success"
+  ],
+  "coverage": {
+    "authentication": [],
+    "mfa": []
+  },
+  "claims": [
+    {
+      "id": "C0",
+      "source": "authentication",
+      "action": "success",
+      "expected": 0,
+      "observed": 1,
+      "events": [
+        "EV-01"
+      ],
+      "invalid": [],
+      "evidence": [
+        "E0",
+        "E2"
+      ],
+      "result": "CONTRADICTED",
+      "citations_ok": false,
+      "uncited": [
+        "EV-01"
+      ]
+    },
+    {
+      "id": "C1",
+      "source": "mfa",
+      "action": "denied",
+      "expected": 0,
+      "observed": 0,
+      "events": [],
+      "invalid": [],
+      "evidence": [
+        "E1"
+      ],
+      "result": "SUPPORTED",
+      "citations_ok": true,
+      "uncited": []
+    }
+  ],
+  "gates": {
+    "REQUIRED": true,
+    "COVERAGE": true,
+    "CLAIMS": false,
+    "CITATIONS": false,
+    "OBSERVED": false,
+    "UNRESOLVED": true,
+    "DRAFT": true
+  },
+  "quality": 75.0,
+  "sources": [
+    {
+      "source": "authentication",
+      "coverage_pct": 100,
+      "evidence": [
+        "E0",
+        "E2"
+      ],
+      "profiles": [
+        "generic"
+      ],
+      "gaps": [],
+      "complete": true,
+      "confirmed": []
+    },
+    {
+      "source": "mfa",
+      "coverage_pct": 100,
+      "evidence": [
+        "E1"
+      ],
+      "profiles": [
+        "generic"
+      ],
+      "gaps": [],
+      "complete": true,
+      "confirmed": []
+    }
+  ],
+  "missing_checks": [],
+  "statements": [],
+  "metrics": {
+    "Claims": 2,
+    "Supported": 1,
+    "Blockers": 2,
+    "Changed": 1
+  },
+  "reason": "Exact counts over [start, end). Complete coverage is supplied by the reviewer. Detection results are context only. A human must approve any decision.",
+  "input_sha256": "a4807953afc940907b66d97dfdfda3a42605c86b939affe87d2804e78ea2cbfd"
+}

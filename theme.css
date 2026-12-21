@@ -1,0 +1,9 @@
+:root{--accent:#b8a3ff}.trace{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:16px}
+.matrix th,.matrix td{padding:6px;vertical-align:middle;min-width:89px}
+.matrix th:first-child,.matrix td:first-child{min-width:135px;width:32%;padding:7px 10px}
+.matrix button{width:100%;padding:8px 3px;overflow-wrap:anywhere;border-color:transparent;font-size:13px}
+.matrix span{display:block;color:var(--sub);font-size:12px}
+.matrix .lost{background:#482836;color:#ffabb3}.matrix .ok{background:#243d5a;color:#b4d4ff}.matrix .done{background:#153f39;color:#8ef6cd}.matrix .no{background:#443229;color:#ffc486}.matrix .past{color:var(--sub)}
+.glance{overflow-wrap:anywhere}.glance h2{margin-top:12px}blockquote{margin:10px 0;padding-left:13px;border-left:2px solid var(--accent)}
+.issues{max-height:190px;overflow:auto}.issues>div{padding:6px 0;border-top:1px solid var(--edge);color:var(--warn);font-size:14px}
+@media(max-width:1020px){.trace{grid-template-columns:1fr}.trace>.plot{min-width:0}}

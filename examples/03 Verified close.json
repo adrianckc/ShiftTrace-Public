@@ -1,0 +1,181 @@
+{
+  "case_id": "LAB-003",
+  "profile": "sentinel",
+  "tenant": "blue-lab",
+  "as_of": "2026-12-02T13:00:00Z",
+  "commitments": [
+    {
+      "id": "A1",
+      "opened": "S1",
+      "detail": "Confirm travel with user",
+      "due": "2026-12-01T22:00:00Z",
+      "kind": "action"
+    },
+    {
+      "id": "A2",
+      "opened": "S1",
+      "detail": "核實裝置註冊紀錄",
+      "due": "2026-12-02T06:00:00Z",
+      "kind": "action"
+    },
+    {
+      "id": "H1",
+      "opened": "S1",
+      "detail": "Possible account compromise",
+      "due": "2026-12-02T04:00:00Z",
+      "kind": "concern"
+    },
+    {
+      "id": "A3",
+      "opened": "S1",
+      "detail": "Review subsequent sessions",
+      "due": "2026-12-02T16:00:00Z",
+      "kind": "action"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "time": "2026-12-01T06:00:00Z",
+      "received": "2026-12-01T07:00:00Z",
+      "items": [
+        "A1",
+        "H1"
+      ],
+      "source": "sign-in"
+    },
+    {
+      "id": "E2",
+      "time": "2026-12-01T07:00:00Z",
+      "received": "2026-12-01T08:00:00Z",
+      "items": [
+        "A2"
+      ],
+      "source": "inventory"
+    },
+    {
+      "id": "E3",
+      "time": "2026-12-01T12:00:00Z",
+      "received": "2026-12-01T13:00:00Z",
+      "items": [
+        "A2"
+      ],
+      "source": "asset owner"
+    },
+    {
+      "id": "E4",
+      "time": "2026-12-01T18:00:00Z",
+      "received": "2026-12-01T19:00:00Z",
+      "items": [
+        "A3"
+      ],
+      "source": "session log"
+    },
+    {
+      "id": "E5",
+      "time": "2026-12-01T20:00:00Z",
+      "received": "2026-12-01T21:00:00Z",
+      "items": [
+        "A1",
+        "H1"
+      ],
+      "source": "user confirmation"
+    }
+  ],
+  "shifts": [
+    {
+      "id": "S1",
+      "time": "2026-12-01T08:00:00Z",
+      "owner": "Blue",
+      "acknowledged_by": "Blue",
+      "severity": "high",
+      "state": "investigating",
+      "mentions": [
+        "A1",
+        "H1",
+        "A2",
+        "A3"
+      ],
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "note": "Suspicious sign-in, verify travel and device."
+    },
+    {
+      "id": "S2",
+      "time": "2026-12-01T16:00:00Z",
+      "owner": "Gold",
+      "acknowledged_by": "Gold",
+      "severity": "high",
+      "state": "investigating",
+      "mentions": [
+        "H1",
+        "A2",
+        "A3",
+        "A1"
+      ],
+      "refs": [
+        "E1",
+        "E3"
+      ],
+      "note": "裝置已確認，繼續跟進可疑登入。",
+      "resolutions": [
+        {
+          "item": "A2",
+          "reason": "Asset owner matched registration",
+          "refs": [
+            "E3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "time": "2026-12-02T00:00:00Z",
+      "owner": "Slate",
+      "acknowledged_by": "Slate",
+      "severity": "low",
+      "state": "closed",
+      "mentions": [
+        "H1",
+        "A1",
+        "A3"
+      ],
+      "refs": [
+        "E1",
+        "E4",
+        "E5"
+      ],
+      "note": "已完成核對並記錄理據。",
+      "decision_refs": [
+        "E5",
+        "E4"
+      ],
+      "reason": "Independent confirmation and session review",
+      "resolutions": [
+        {
+          "item": "H1",
+          "reason": "Verified by reviewer",
+          "refs": [
+            "E5"
+          ]
+        },
+        {
+          "item": "A1",
+          "reason": "Verified by reviewer",
+          "refs": [
+            "E5"
+          ]
+        },
+        {
+          "item": "A3",
+          "reason": "Verified by reviewer",
+          "refs": [
+            "E4"
+          ]
+        }
+      ]
+    }
+  ]
+}
