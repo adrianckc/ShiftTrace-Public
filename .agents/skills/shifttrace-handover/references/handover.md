@@ -1,0 +1,14 @@
+# Synthetic handover interpretation
+
+Use the current report's exact fields, not this summary as substitute evidence. The existing [technical guide](../../../../docs/TECHNICAL.md) explains the original lab and the [README](../../../../README.md) defines the scope. Only four immutable fixture IDs in [fixtures.json](fixtures.json) are accepted; the review-intake example is replayed before any import. Do not execute its import or alter the case through this Skill.
+
+| Fixture | Open / Missing now / Overdue / Transfers | Final state / hold | What to report |
+|---|---|---|---|
+| lost-context (LAB-001) | 3 / 2 / 2 / 3 | closed / true | A1 and H1 omitted and overdue, A3 open with rejected resolution; retained E1 remains significant despite being lost from the latest references. S4 records closure without a supported basis; high severity floor retained. Receiver Mint requires confirmation. |
+| ownership-gap (LAB-002) | 3 / 2 / 2 / 1 | investigating / true | Same three open commitments; latest receiver null, unknown X1 and not-yet-available E5, ownership gap. Do not infer an assignee from a prior shift. |
+| verified-close (LAB-003) | 0 / 0 / 0 / 2 | closed / false | All four commitments structurally settled (A2 at S2; H1/A1/A3 at S3). S3 decision supported by the lab checks; no issue flags. Still not an actual closure or acknowledgement. |
+| review-intake (LAB-001) | 0 / 0 / 0 / 0 | investigating / false | No commitments imported yet. Zero open and false hold are not proof of resolution or closure. Case cutoff differs from lost-context despite matching case ID. |
+
+For the two open examples the cutoff is 2026-12-02T13:00:00+00:00. The retained work has these original UTC deadlines: A1 2026-12-01T22:00:00+00:00 (E1), H1 2026-12-02T04:00:00+00:00 (E1), A3 2026-12-02T16:00:00+00:00 (E4). Do not reset them to the latest shift time. The two overdue entries are also omitted, so adding the count groups would double count.
+
+An overdue flag means the original due time is strictly before the relevant cutoff while unresolved; equality is not overdue. Each historical shift uses its own time, the latest shift uses the supplied `as_of`. `flag_counts` accumulates historical occurrences, whereas `draft.verify` and the last timeline row show current issues. `settled` maps a commitment to the shift that supplied usable linked proof; this is a structural check, not verification of real-world truth. `UNKNOWN_REF`, `NOT_AVAILABLE`, `UNPROVEN`, `REF_LOST`, `OWNER_GAP`, `ACK_MISSING`, `DOWNGRADE`, `OPEN_AT_CLOSE` and `NO_CLOSURE_BASIS` warrant human review, not auto-resolution. A receiver is not an authenticated individual. The original notes and decisions are not updated. A draft is never acknowledgement, and it may contain unmasked synthetic work details; share nothing from an actual case.

@@ -78,6 +78,16 @@ Select **Review intake** and expand **Bring in ClosureLens review gaps**. Confir
 - Severity reductions and decisions to close require a reason and available `decision_refs`. These are structural checks. Read the notes to evaluate whether a reference actually justifies the decision. Missing acceptance, lost references, changes to monitoring and attempted closure remain visible on their respective shifts. Owner changes count transitions between known names, even across a vacancy.
 - The draft and history are read-only review aids. No ticket updates, notifications, automatic translations or identity verification are performed.
 
+## Optional Codex handover Skill
+
+The repository-scoped [shifttrace-handover Skill](.agents/skills/shifttrace-handover/SKILL.md) calls the original deterministic CLI with only four hash-verified synthetic fixtures.
+
+```sh
+python .agents/skills/shifttrace-handover/scripts/replay.py lost-context
+```
+
+It preserves stated shift owner, commitment deadlines, references and cutoff. A closed state or false hold is not an operational closure verdict; drafts remain unacknowledged. No MCP server, ticket updates, actual data, or automated closure.
+
 ## Reproduce and review
 
 ```sh

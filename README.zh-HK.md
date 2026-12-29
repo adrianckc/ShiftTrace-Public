@@ -8,6 +8,16 @@
 
 這是獨立開發的模擬項目。平台名稱代表匯出檔案的格式。所有示範都使用合成資料，毋須 SIEM 帳戶、真實日誌或本機模型。測試只核實已列出的情境，沒有連接正式環境、執行即時查詢或修改保安設定。
 
+## 可選 Codex 交班覆核 Skill
+
+在可信任嘅本機 checkout 使用 [shifttrace-handover Skill](.agents/skills/shifttrace-handover/SKILL.md)，經原有 CLI 重播四個雜湊核對嘅合成個案：
+
+```sh
+python .agents/skills/shifttrace-handover/scripts/replay.py lost-context
+```
+
+保留原有交班負責人、期限、證據編號同覆核截止時間；負責人缺失要如實標示。記錄結案或 hold 為 false 唔代表實際已結案，草稿仍未確認。唔會建立 MCP Server、修改工單、使用真實資料或自動結案。
+
 ## 交更紀錄遺漏了哪些未完成工作？
 
 選擇 [`01 Lost context`](examples/01%20Lost%20context.json)。在 Lost context 中依次比較 S2 至 S4。S2 遺漏行程確認工作，S3 遺漏證據引用，S4 記錄已結案卻沒有相關證據。逐項核實工作負責人及限期。

@@ -1,0 +1,18 @@
+{
+  "lost-context": {
+    "file": "01 Lost context.json",
+    "sha256": "b170198e9364125dbac4b3b1fd2fdadec3e54d2928bc60b60e07595840558941"
+  },
+  "ownership-gap": {
+    "file": "02 Ownership gap.json",
+    "sha256": "b8eb11853b17110af7892ceb076ab408e9aad39ae04e212329249ecc2130055b"
+  },
+  "verified-close": {
+    "file": "03 Verified close.json",
+    "sha256": "f13c04047bcfadad39300733fb9932cc2e568adeb2f79ebe7b4468f20b939c9c"
+  },
+  "review-intake": {
+    "file": "04 Review intake.json",
+    "sha256": "b8e21b5ceef6a08a51c7249a97143617bbd802f52ae1a3cc64583e5f485c01d3"
+  }
+}
