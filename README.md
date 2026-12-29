@@ -80,6 +80,8 @@ Select **Review intake** and expand **Bring in ClosureLens review gaps**. Confir
 
 ## Optional Codex handover Skill
 
+**Optional event-driven lab:** [SOC Event Gateway v1.0.0](https://github.com/adrianckc/ClosureLens-Public/blob/soc-events-v1.0.0/soc_events/README.md) accepts signed, fixed synthetic events for the pinned standalone ShiftTrace engine via a shared local-only HTTP gateway, with persistent deduplication, bounded queue/retries and human review. It is a separate optional capability, not a live integration or operational approval; existing app/CLI/MCP behavior remains unchanged.
+
 The repository-scoped [shifttrace-handover Skill](.agents/skills/shifttrace-handover/SKILL.md) calls the original deterministic CLI with only four hash-verified synthetic fixtures.
 
 ```sh
