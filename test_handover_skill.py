@@ -57,7 +57,7 @@ class HandoverSkill(TestCase):
                 actual = json.loads(output)
                 self.assertEqual(actual, json.loads(reference))
                 self.assertEqual(actual["tool"], "ShiftTrace")
-                self.assertEqual(actual["release"], "1.0.0")
+                self.assertEqual(actual["release"], "1.0.1")
                 self.assertEqual(
                     tuple(
                         actual["metrics"][k]

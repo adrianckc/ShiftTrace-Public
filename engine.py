@@ -7,7 +7,7 @@ from pydantic import Field, model_validator
 from formats import Strict, replace_rows
 from scope import Key, Scope, Text, Time, distinct
 
-NAME, PORT, RELEASE = "ShiftTrace", 8767, "1.0.0"
+NAME, PORT, RELEASE = "ShiftTrace", 8767, "1.0.1"
 IMPORTS = {
     "evidence": {
         "fields": {"id": "str", "time": "clock", "received": "clock", "items": "list", "source": "str"},
